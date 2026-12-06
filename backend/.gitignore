@@ -1,0 +1,22 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Uploaded insurance documents
+data/uploads/
+
+# Generated vector database
+data/vector_store/
+
+# Processed files
+data/processed/
+
+# IDE
+.vscode/
+.idea/

@@ -3,9 +3,11 @@ import faiss
 import numpy as np
 import json
 from pathlib import Path
+import os
 
 
-VECTOR_DIR = Path("data/vector_store")
+DATA_DIR = Path(os.getenv("DATA_DIR", "data"))
+VECTOR_DIR = DATA_DIR / "vector_store"
 VECTOR_DIR.mkdir(parents=True, exist_ok=True)
 
 INDEX_PATH = VECTOR_DIR / "faiss.index"

@@ -1,6 +1,8 @@
 
 import time
 from pathlib import Path
+import os
+
 
 from app.services.pdf_service import extract_pdf_text
 from app.services.chunking_service import create_chunks
@@ -9,7 +11,9 @@ from app.services.vector_store import save_vectors
 from google.genai import errors
 
 
-UPLOAD_DIR = Path("data/uploads")
+DATA_DIR = Path(os.getenv("DATA_DIR", "data"))
+UPLOAD_DIR = DATA_DIR / "uploads"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 BATCH_SIZE = 10
 DELAY_BETWEEN_BATCHES = 15
